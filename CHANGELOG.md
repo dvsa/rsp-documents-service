@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/dvsa/rsp-documents-service/compare/v4.0.9...v4.1.0) (2026-12-07)
+
+
+### Features
+
+* upgrade Documents to Node 24 ([0ca6053](https://github.com/dvsa/rsp-documents-service/commit/0ca6053740b2913e754bd09a011098efcc48adef))
+
 ## [4.0.9](https://github.com/dvsa/rsp-documents-service/compare/v4.0.8...v4.0.9) (2024-11-26)
 
 
