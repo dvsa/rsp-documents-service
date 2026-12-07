@@ -8,7 +8,7 @@ on:
         default: nonprod
         type: environment
       zip_archive:
-        description: 'Enter the name of the zip object from S3 to deploy. Example: master.zip'
+        description: 'Enter the name of the zip object from S3 to deploy. Example: main.zip'
         required: true
         default: main.zip
         type: string
@@ -20,25 +20,26 @@ jobs:
     outputs:
       matrix: ${{ steps.json.outputs.MATRIX }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Read in lambdas names from JSON
         id: json
         run: |
-          echo "MATRIX=$(jq -c . < ./lambdas.json)" >> $GITHUB_OUTPUT
+          echo "MATRIX=$(jq -c . < ./lambdas.json)" >> "$GITHUB_OUTPUT"
 
   update-lambda-code:
-    uses: dvsa/.github/.github/workflows/update-lambda-function.yaml@v2.2
+    uses: dvsa/.github/.github/workflows/update-lambda-function.yaml@v7
     needs: [ lambdas ]
     strategy:
       matrix:
         lambdaName: ${{ fromJSON(needs.lambdas.outputs.matrix).lambdas }}
     with:
       environment: ${{ github.event.inputs.environment }}
-      lambda_function_name: rsp-nonprod-apis-backend-${{ matrix.lambdaName }}
-      bucket_key: backend/${{ matrix.lambdaName }}/${{  github.event.inputs.zip_archive }}
+      lambda-function-name: rsp-nonprod-apis-backend-${{ matrix.lambdaName }}
+      bucket-key: backend/${{ matrix.lambdaName }}/${{ github.event.inputs.zip_archive }}
     permissions:
       id-token: write
     secrets:
+      AWS_ROLE_TO_ASSUME_ARN: ${{ secrets.AWS_ROLE_TO_ASSUME_ARN }}
       AWS_ACCOUNT: ${{ secrets.RSP_AWS_ACCOUNT }}
       AWS_REGION: ${{ secrets.RSP_AWS_REGION }}
-      BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+      BUCKET_NAME: ${{ secrets.RSP_NONPROD_S3_BUCKET_NAME }}
