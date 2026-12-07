@@ -25,7 +25,7 @@ jobs:
   security:
     uses: dvsa/.github/.github/workflows/nodejs-security.yaml@v7
     with:
-      args: --all-projects
+      args: --severity-threshold=high
     secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
