@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/dvsa/rsp-documents-service/compare/v4.1.0...v4.1.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* add pr title check to ensure release please pr are opened ([#176](https://github.com/dvsa/rsp-documents-service/issues/176)) ([7fa45ae](https://github.com/dvsa/rsp-documents-service/commit/7fa45ae9e2806362aea9e85e22b97c3deadcb7e7))
+
 ## [4.1.0](https://github.com/dvsa/rsp-documents-service/compare/v4.0.9...v4.1.0) (2026-12-07)
 
 
